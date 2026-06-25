@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Success Academy — Guide MRR honnête</title>
+<style>
+  :root{
+    --bg: #050810;
+    --bg-soft: #0a0f1c;
+    --panel: #0e1626;
+    --line: #1c2740;
+    --text: #eef1f7;
+    --text-dim: #8a93a8;
+    --accent: #4d8dff;
+    --accent-2: #7fb0ff;
+    --accent-dim: #1c2f55;
+    --accent-glow: rgba(77,141,255,0.45);
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(77,141,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,141,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .glow-orb{
+    position:fixed;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    filter:blur(60px);
+    opacity:0.22;
+    pointer-events:none;
+    top:-200px;
+    right:-150px;
+    z-index:0;
+    animation: float 18s ease-in-out infinite;
+  }
+
+  @keyframes float{
+    0%,100%{ transform: translate(0,0); }
+    50%{ transform: translate(-40px, 60px); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    backdrop-filter: blur(14px);
+    background: rgba(5,8,16,0.7);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.5px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo-mark{
+    width:8px;height:8px;
+    background:var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--accent-glow);
+  }
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:13px;
+    color:#fff;
+    background:var(--accent);
+    padding:10px 20px;
+    border-radius:4px;
+    text-decoration:none;
+    font-weight:600;
+    transition:all .2s;
+  }
+  .nav-cta:hover{
+    box-shadow:0 0 24px var(--accent-glow);
+    transform:translateY(-1px);
+  }
+
+  /* HERO */
+  .hero{
+    padding:180px 0 120px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent-2);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px;height:1px;
+    background:var(--accent-2);
+  }
+  h1{
+    font-size:clamp(40px, 6vw, 74px);
+    font-weight:700;
+    letter-spacing:-2px;
+    line-height:1.04;
+    max-width:920px;
+    margin-bottom:28px;
+  }
+  h1 .hl{
+    color:var(--accent-2);
+    font-style:normal;
+  }
+  .hero-sub{
+    font-size:19px;
+    color:var(--text-dim);
+    max-width:620px;
+    margin-bottom:44px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:80px;
+  }
+  .btn-primary{
+    font-family:var(--mono);
+    background:var(--accent);
+    color:#fff;
+    padding:16px 32px;
+    border-radius:4px;
+    font-weight:600;
+    font-size:14px;
+    text-decoration:none;
+    transition:all .25s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary:hover{
+    box-shadow:0 0 32px var(--accent-glow);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    font-family:var(--mono);
+    color:var(--text-dim);
+    padding:16px 8px;
+    font-size:14px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    transition:all .2s;
+  }
+  .btn-ghost:hover{
+    color:var(--text);
+    border-color:var(--text-dim);
+  }
+
+  .ticker{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:0;
+    max-width:560px;
+    overflow:hidden;
+    font-family:var(--mono);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  }
+  .ticker-bar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 16px;
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,0.02);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .dot.r{background:#ff5f56;}
+  .dot.y{background:#ffbd2e;}
+  .dot.b{background:var(--accent);}
+  .ticker-title{
+    margin-left:8px;
+    font-size:11px;
+    color:var(--text-dim);
+  }
+  .ticker-body{
+    padding:20px 24px;
+    font-size:13px;
+  }
+  .ticker-line{
+    display:flex;
+    justify-content:space-between;
+    padding:7px 0;
+    border-bottom:1px dashed var(--line);
+    color:var(--text-dim);
+  }
+  .ticker-line:last-child{border-bottom:none;}
+  .ticker-line .v{color:var(--accent-2); font-weight:600;}
+
+  section{
+    padding:100px 0;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    margin-bottom:64px;
+    max-width:680px;
+  }
+  .eyebrow-sm{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-2);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+    display:block;
+  }
+  h2{
+    font-size:clamp(28px,4vw,42px);
+    font-weight:700;
+    letter-spacing:-1px;
+    line-height:1.15;
+  }
+  .section-desc{
+    color:var(--text-dim);
+    font-size:16px;
+    margin-top:16px;
+    max-width:580px;
+  }
+
+  .mech-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .mech-card{
+    background:var(--bg-soft);
+    padding:36px 28px;
+    transition:background .2s;
+  }
+  .mech-card:hover{background:var(--panel);}
+  .mech-num{
+    font-family:var(--mono);
+    color:var(--accent-2);
+    font-size:13px;
+    margin-bottom:18px;
+    display:block;
+  }
+  .mech-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .mech-card p{
+    color:var(--text-dim);
+    font-size:14.5px;
+  }
+
+  .curr-list{
+    border-top:1px solid var(--line);
+  }
+  .curr-item{
+    display:grid;
+    grid-template-columns:90px 1fr 150px;
+    align-items:center;
+    gap:24px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .2s;
+  }
+  .curr-item:hover{
+    padding-left:8px;
+    background:linear-gradient(90deg, rgba(77,141,255,0.05), transparent);
+  }
+  .curr-phase{
+    font-family:var(--mono);
+    color:var(--text-dim);
+    font-size:13px;
+  }
+  .curr-item h3{
+    font-size:17.5px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .curr-item p{
+    color:var(--text-dim);
+    font-size:14px;
+  }
+  .curr-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent-2);
+    text-align:right;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .honest-box{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+    padding:28px 32px;
+    margin-top:40px;
+  }
+  .honest-box .label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-2);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:12px;
+    display:block;
+  }
+  .honest-box ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .honest-box li{
+    color:var(--text-dim);
+    font-size:14.5px;
+    padding-left:18px;
+    position:relative;
+  }
+  .honest-box li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    color:var(--accent-2);
+  }
+
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .testi-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:28px;
+  }
+  .testi-card p{
+    font-size:15px;
+    color:var(--text);
+    margin-bottom:20px;
+  }
+  .testi-who{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .testi-avatar{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--accent), var(--accent-dim));
+    flex-shrink:0;
+  }
+  .testi-name{
+    font-size:13.5px;
+    font-weight:600;
+  }
+  .testi-role{
+    font-size:12.5px;
+    color:var(--text-dim);
+    font-family:var(--mono);
+  }
+
+  .pricing-box{
+    background:var(--panel);
+    border:1px solid var(--accent-dim);
+    border-radius:12px;
+    padding:56px;
+    position:relative;
+    overflow:hidden;
+    box-shadow: 0 0 80px rgba(77,141,255,0.08);
+  }
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:1fr 1px 320px;
+    gap:48px;
+    align-items:start;
+  }
+  .pricing-divider{
+    background:var(--line);
+    height:100%;
+  }
+  .pricing-box h3{
+    font-size:24px;
+    margin-bottom:20px;
+  }
+  .pricing-feats{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .pricing-feats li{
+    display:flex;
+    gap:12px;
+    font-size:15px;
+    color:var(--text-dim);
+  }
+  .pricing-feats li::before{
+    content:'+';
+    color:var(--accent-2);
+    font-family:var(--mono);
+    font-weight:700;
+  }
+  .price-col{text-align:left;}
+  .price-tag{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .price-amount{
+    font-family:var(--mono);
+    font-size:52px;
+    font-weight:700;
+    color:var(--accent-2);
+    margin-bottom:4px;
+    line-height:1;
+  }
+  .price-note{
+    font-size:13px;
+    color:var(--text-dim);
+    margin-bottom:28px;
+  }
+  .btn-primary.full{
+    width:100%;
+    justify-content:center;
+    padding:18px;
+    font-size:15px;
+  }
+  .price-guarantee{
+    font-size:12.5px;
+    color:var(--text-dim);
+    margin-top:16px;
+    text-align:center;
+  }
+
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    padding:24px 0;
+    cursor:pointer;
+  }
+  .faq-q{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:16px;
+    font-weight:600;
+  }
+  .faq-icon{
+    font-family:var(--mono);
+    color:var(--accent-2);
+    font-size:18px;
+    transition:transform .2s;
+    flex-shrink:0;
+    margin-left:20px;
+  }
+  .faq-item.open .faq-icon{transform:rotate(45deg);}
+  .faq-a{
+    color:var(--text-dim);
+    font-size:14.5px;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease, margin-top .25s ease;
+    margin-top:0;
+  }
+  .faq-item.open .faq-a{
+    max-height:320px;
+    margin-top:14px;
+  }
+
+  .final-cta{
+    text-align:center;
+    padding:120px 0 140px;
+  }
+  .final-cta h2{
+    font-size:clamp(32px,5vw,52px);
+    margin-bottom:24px;
+  }
+  .final-cta .hero-sub{margin:0 auto 40px;}
+  .final-cta .hero-actions{justify-content:center;margin-bottom:0;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+  }
+
+  @media (max-width: 860px){
+    .mech-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .pricing-divider{display:none;}
+    .curr-item{grid-template-columns:1fr; gap:6px;}
+    .curr-tag{text-align:left;}
+    h1{font-size:clamp(32px,8vw,52px);}
+    .pricing-box{padding:32px;}
+    .honest-box{padding:24px;}
+    footer{flex-direction:column;gap:10px;text-align:center;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .glow-orb{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--accent-2);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow-orb"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-mark"></span> ASA — ADVANCED SUCCESS ACADEMY</div>
+    <a href="https://beacons.ai/sacha.bld" target="_blank" rel="noopener" class="nav-cta">Obtenir le guide</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">Guide MRR — Sans fausses promesses</div>
+    <h1>Le Master Resell Rights, <span class="hl">expliqué honnêtement</span>.</h1>
+    <p class="hero-sub">ASA (Advanced Success Academy) est un guide complet pour comprendre, démarrer et durer dans le MRR — ce qui fonctionne vraiment, ce qui ne fonctionne pas, et comment construire une marque qui te démarque des centaines d'autres revendeurs.</p>
+    <div class="hero-actions">
+      <a href="https://beacons.ai/sacha.bld" target="_blank" rel="noopener" class="btn-primary">Obtenir le guide — 497€ →</a>
+      <a href="#curriculum" class="btn-ghost">Voir le contenu</a>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot b"></span>
+        <span class="ticker-title">guide_mrr.log</span>
+      </div>
+      <div class="ticker-body">
+        <div class="ticker-line"><span>Modules inclus</span><span class="v">8 modules</span></div>
+        <div class="ticker-line"><span>Pages du guide</span><span class="v">22 pages</span></div>
+        <div class="ticker-line"><span>Plan d'action</span><span class="v">30 jours</span></div>
+        <div class="ticker-line"><span>Promesses de revenu garanti</span><span class="v">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="section-head">
+      <span class="eyebrow-sm">Le constat</span>
+      <h2>Le MRR n'est ni un système miracle, ni une arnaque.</h2>
+      <p class="section-desc">C'est un modèle économique avec une vraie barrière d'entrée basse — et des limites réelles que personne ne te montre sur TikTok.</p>
+    </div>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <span class="mech-num">01</span>
+        <h3>Un produit, des centaines de revendeurs</h3>
+        <p>Le même produit MRR circule entre de nombreuses mains. Sans personnalisation, tu te bats uniquement sur le prix — un terrain jamais gagnant à long terme.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-num">02</span>
+        <h3>"Revenu passif" est un mythe de départ</h3>
+        <p>Il faut produire du contenu, démarcher et convertir activement, surtout les 60 à 90 premiers jours. Aucun système n'élimine ce travail.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-num">03</span>
+        <h3>Un marché TikTok plus méfiant</h3>
+        <p>La saturation du MRR sur les réseaux est réelle en 2026. L'audience a vu trop de promesses similaires — la différenciation n'est plus optionnelle.</p>
+      </div>
+    </div>
+
+    <div class="honest-box">
+      <span class="label">Avant de t'investir, pose-toi ces 3 questions</span>
+      <ul>
+        <li>Es-tu prêt à publier du contenu pendant 60 à 90 jours sans garantie de résultat immédiat ?</li>
+        <li>Es-tu à l'aise pour parler publiquement et gérer des refus sans le prendre personnellement ?</li>
+        <li>As-tu 30 à 45 minutes par jour à consacrer à ce projet sur la durée ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum">
+    <div class="section-head">
+      <span class="eyebrow-sm">Le contenu du guide</span>
+      <h2>8 modules, du mindset jusqu'à la croissance.</h2>
+      <p class="section-desc">22 pages structurées pour comprendre le MRR, poser les bases légales, construire une offre différenciante et tenir sur la durée.</p>
+    </div>
+    <div class="curr-list">
+      <div class="curr-item">
+        <span class="curr-phase">Module 01</span>
+        <div>
+          <h3>Le mindset entrepreneurial</h3>
+          <p>Constance, gestion du rejet, et pourquoi 30 jours sans résultat ne veut pas dire que ça ne marche pas.</p>
+        </div>
+        <span class="curr-tag">Mindset</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 02</span>
+        <div>
+          <h3>Cadre légal et fiscal</h3>
+          <p>Statut, déclaration, TVA — en France et au Canada. Ce que tu dois savoir avant ta première vente.</p>
+        </div>
+        <span class="curr-tag">Légal</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 03</span>
+        <div>
+          <h3>Construire une offre différenciante</h3>
+          <p>Comment habiller un produit MRR générique avec ta propre marque, sans enfreindre la licence.</p>
+        </div>
+        <span class="curr-tag">Positionnement</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 04</span>
+        <div>
+          <h3>Créer du contenu qui convertit sur TikTok</h3>
+          <p>Structure d'un contenu qui fonctionne, fréquence réaliste, et l'erreur la plus commune à éviter.</p>
+        </div>
+        <span class="curr-tag">Contenu</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 05</span>
+        <div>
+          <h3>Vendre avec intégrité</h3>
+          <p>Closing honnête, gestion des objections, et service après-vente — ce qui construit une vraie réputation.</p>
+        </div>
+        <span class="curr-tag">Vente</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 06</span>
+        <div>
+          <h3>Outils et automatisation</h3>
+          <p>Le stack recommandé pour la page de vente, le paiement, la livraison et le suivi — sans complexité inutile.</p>
+        </div>
+        <span class="curr-tag">Outils</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 07</span>
+        <div>
+          <h3>Plan d'action sur 30 jours</h3>
+          <p>Semaine par semaine : fondations, premiers tests, premières conversions, analyse et ajustement.</p>
+        </div>
+        <span class="curr-tag">Action</span>
+      </div>
+      <div class="curr-item">
+        <span class="curr-phase">Module 08</span>
+        <div>
+          <h3>Stratégies de croissance à moyen terme</h3>
+          <p>Diversifier les canaux, monter en gamme, et transformer un produit MRR en marque propre.</p>
+        </div>
+        <span class="curr-tag">Croissance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section>
+    <div class="section-head">
+      <span class="eyebrow-sm">Pourquoi ce guide</span>
+      <h2>Une ressource écrite pour être appliquée, pas seulement lue.</h2>
+      <p class="section-desc">Pas de promesse de revenu garanti. Un cadre clair, des indicateurs à suivre chaque semaine, et des erreurs fréquentes identifiées pour ne pas les répéter.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Ce qui change tout, c'est la partie sur la différenciation. J'ai arrêté de copier le contenu fourni et j'ai enfin commencé à vendre."</p>
+        <div class="testi-who">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Lecteur du guide</div>
+            <div class="testi-role">Débutant MRR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"La partie légale et fiscale m'a évité de me lancer n'importe comment. C'est rare de voir ça dans une formation MRR."</p>
+        <div class="testi-who">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Lecteur du guide</div>
+            <div class="testi-role">Étudiant entrepreneur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Le plan d'action sur 30 jours m'a donné une structure claire au lieu d'avancer au hasard."</p>
+        <div class="testi-who">
+          <div class="testi-avatar"></div>
+          <div>
+            <div class="testi-name">Lecteur du guide</div>
+            <div class="testi-role">Créateur de contenu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="offre">
+    <div class="section-head">
+      <span class="eyebrow-sm">L'offre</span>
+      <h2>Le guide complet, en téléchargement immédiat.</h2>
+    </div>
+
+    <div class="pricing-box">
+      <div class="pricing-grid">
+        <div>
+          <h3>Guide Complet du MRR — ASA</h3>
+          <ul class="pricing-feats">
+            <li>22 pages, 8 modules détaillés</li>
+            <li>Plan d'action concret sur 30 jours</li>
+            <li>Cadre légal et fiscal (France & Canada)</li>
+            <li>Stratégies de contenu TikTok qui convertissent</li>
+            <li>Glossaire des termes essentiels</li>
+            <li>Indicateurs à suivre chaque semaine</li>
+          </ul>
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="price-col">
+          <div class="price-tag">Paiement unique</div>
+          <div class="price-amount">497€</div>
+          <div class="price-note">Téléchargement immédiat après paiement.</div>
+          <a href="https://beacons.ai/sacha.bld" target="_blank" rel="noopener" class="btn-primary full">Obtenir le guide →</a>
+          <div class="price-guarantee">Paiement sécurisé via Beacons</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="section-head">
+      <span class="eyebrow-sm">Questions fréquentes</span>
+      <h2>Réponses honnêtes, pas commerciales.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span>Peut-on vraiment vivre du MRR ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Oui, certaines personnes en vivent. Mais ce n'est pas le cas de la majorité de celles qui se lancent, et ce n'est jamais un revenu garanti dès les premiers mois.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Faut-il un budget de départ ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Pas nécessairement. Il est possible de démarrer sans budget publicitaire avec du contenu organique. Un budget aide à accélérer, mais n'est pas un prérequis.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Est-ce compatible avec des études ou un emploi à côté ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Oui, c'est même la situation la plus fréquente au démarrage, en y consacrant quelques heures par semaine avant d'évaluer si l'activité justifie plus de temps.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Que faire si les premières ventes ne viennent pas ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Le guide t'aide à vérifier trois points avant de remettre en cause le produit : la régularité de publication, la valeur réelle du contenu, et la clarté de ton audience cible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <h2>Comprendre le MRR avant de t'investir.</h2>
+    <p class="hero-sub">Le guide complet ASA pour démarrer avec un vrai cadre — légal, stratégique et honnête.</p>
+    <div class="hero-actions">
+      <a href="https://beacons.ai/sacha.bld" target="_blank" rel="noopener" class="btn-primary">Obtenir le guide — 497€ →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Advanced Success Academy</div>
+    <div>MRR · Stratégie · Construction de marque</div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
